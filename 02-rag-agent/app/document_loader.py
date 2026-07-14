@@ -1,12 +1,17 @@
 from langchain_community.document_loaders import TextLoader
+from pathlib import Path
 
 
 def load_documents():
 
-    loader = TextLoader(
-        "documents/company_policy.txt"
+    file_path = (
+            Path(__file__).parent
+            / "documents"
+            / "company_policy.txt"
     )
 
-    documents = loader.load()
+    loader = TextLoader(
+        str(file_path)
+    )
 
-    return documents
+    return loader.load()
